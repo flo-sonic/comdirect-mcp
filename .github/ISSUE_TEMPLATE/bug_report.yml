@@ -1,0 +1,25 @@
+name: Bug report
+description: Report a problem using invented data only.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For security issues, [report privately](https://github.com/flo-sonic/comdirect-mcp/security/advisories/new).
+        Never attach logs, screenshots, real account data, documents or credentials.
+  - type: textarea
+    id: steps
+    attributes:
+      label: What steps reproduce the problem with synthetic data?
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what did you expect?
+      description: Paraphrase any error. Remove personal details and IDs.
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Operating system, MCP client, Python and uv versions

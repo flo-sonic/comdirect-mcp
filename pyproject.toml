@@ -1,0 +1,33 @@
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15"]  # built into uv: no unlocked download
+build-backend = "uv_build"
+
+[project]
+name = "comdirect-depot-mcp"
+version = "0.1.0"
+description = "Local, read-only MCP server for your own comdirect depot (unofficial)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["comdirect", "mcp", "portfolio", "banking"]
+requires-python = ">=3.12"
+dependencies = [
+    "mcp>=2.4,<3",
+    "httpx>=0.29,<1",
+    "keyring>=25.7",
+    "pypdf>=7.4,<8",
+]
+
+[project.urls]
+Repository = "https://github.com/flo-sonic/comdirect-mcp"
+Issues = "https://github.com/flo-sonic/comdirect-mcp/issues"
+Security = "https://github.com/flo-sonic/comdirect-mcp/security/policy"
+
+[project.scripts]
+comdirect-depot-mcp = "comdirect_depot_mcp.__main__:main"
+
+[dependency-groups]
+dev = ["pytest>=9.2", "jsonschema>=4"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
