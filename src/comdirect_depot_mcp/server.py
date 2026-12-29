@@ -1,5 +1,6 @@
 """The tools the model sees."""
 
+import asyncio
 import json
 import os
 import signal
@@ -52,15 +53,21 @@ def create_server(
 
     @asynccontextmanager
     async def lifespan(_: MCPServer) -> AsyncIterator[None]:
-        def stop(*_):
+        def stop():
             end_session()
             os._exit(0)
 
-        signal.signal(signal.SIGTERM, stop)
+        # Wake an idle stdio loop even when the OS delivers SIGTERM to a worker thread.
+        # Windows terminates a process directly instead of delivering a POSIX signal.
+        loop = asyncio.get_running_loop()
+        if os.name == "posix":
+            loop.add_signal_handler(signal.SIGTERM, stop)
         try:
             yield
         finally:
             await anyio.to_thread.run_sync(end_session)
+            if os.name == "posix":
+                loop.remove_signal_handler(signal.SIGTERM)
 
     mcp = MCPServer("comdirect", instructions=INSTRUCTIONS, lifespan=lifespan, log_level="WARNING")
 

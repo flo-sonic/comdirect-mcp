@@ -5,6 +5,7 @@ import signal
 import subprocess
 import sys
 import textwrap
+import time
 from datetime import date
 from pathlib import Path
 
@@ -199,6 +200,7 @@ def test_server_process_logs_out_when_it_ends(tmp_path, ending):
     assert "logged in" in answer["result"]["content"][0]["text"]
 
     if ending == "SIGTERM":
+        time.sleep(0.2)  # Let the event loop go idle with stdin still open.
         process.send_signal(signal.SIGTERM)
     else:
         process.stdin.close()
